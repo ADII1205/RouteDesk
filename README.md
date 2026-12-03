@@ -1,5 +1,7 @@
 # RouteDesk
 
+**[Open the live demo](https://adii1205.github.io/RouteDesk/)**
+
 **A courier dispatch simulator inspired by small-town depot operations in Baramati.**
 
 ![RouteDesk dispatch dashboard after assigning the sample parcels](docs/dispatch-dashboard.png)

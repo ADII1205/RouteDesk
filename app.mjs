@@ -11,7 +11,7 @@ function paint(){
  const m=metrics(manifest,costs()), p=manifest.find(x=>x.id===selected);
  const queue=manifest.filter(x=>x.status==='queued'||x.status==='failed').length;
  $('dispatch').disabled=queue===0;
- $('dispatch').textContent=manifest.some(x=>x.status!=='queued')?'Assign pending ↗':'Assign routes ↗';
+ $('dispatch').textContent=manifest.some(x=>x.status!=='queued')?'Assign pending':'Assign routes';
  $('metrics').innerHTML=[
  ['Delivered',m.delivered+' / '+manifest.length,m.attempts+' recorded attempts'],
  ['Pending dispatch',queue,manifest.filter(x=>x.status==='failed').length+' failed and awaiting retry'],
@@ -29,7 +29,7 @@ function paint(){
  $('fail').onclick=()=>outcome(false);
  const filter=$('filter').value;
  const visible=manifest.filter(x=>filter==='all'||x.status===filter);
- $('rows').innerHTML=visible.map(x=>'<tr class="'+(x.id===selected?'selected':'')+'"><td><button class="parcel-link" data-id="'+x.id+'" aria-pressed="'+(x.id===selected)+'">RD-'+x.id+'</button></td><td>'+x.zone+(x.priority?' ★':'')+'</td><td>'+(x.cod?'COD':'Prepaid')+'</td><td>'+(x.rider||'Unassigned')+'</td><td><span class="badge" data-status="'+x.status+'">'+status[x.status]+'</span></td><td>'+money(x.fee)+'</td></tr>').join('')||'<tr><td colspan="6">No parcels with this status.</td></tr>';
+ $('rows').innerHTML=visible.map(x=>'<tr class="'+(x.id===selected?'selected':'')+'"><td><button class="parcel-link" data-id="'+x.id+'" aria-pressed="'+(x.id===selected)+'">RD-'+x.id+'</button></td><td>'+x.zone+(x.priority?' · Priority':'')+'</td><td>'+(x.cod?'COD':'Prepaid')+'</td><td>'+(x.rider||'Unassigned')+'</td><td><span class="badge" data-status="'+x.status+'">'+status[x.status]+'</span></td><td>'+money(x.fee)+'</td></tr>').join('')||'<tr><td colspan="6">No parcels with this status.</td></tr>';
 }
 function outcome(ok){
  const id=selected;

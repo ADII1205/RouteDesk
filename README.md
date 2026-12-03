@@ -2,6 +2,8 @@
 
 **A courier dispatch simulator inspired by small-town depot operations in Baramati.**
 
+![RouteDesk dispatch dashboard after assigning the sample parcels](docs/dispatch-dashboard.png)
+
 A shift opens with 30 synthetic parcels. Assign them to three riders, inspect the proposed runs, simulate an unsuccessful attempt and see what a retry does to planned distance and handling margin.
 
 ## Try a shift

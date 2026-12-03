@@ -1,6 +1,6 @@
 # RouteDesk
 
-**[Open the live demo](https://adii1205.github.io/RouteDesk/)**
+**[Open the live demo on Vercel ↗](https://routedesk-lac.vercel.app/)** · [GitHub Pages mirror](https://adii1205.github.io/RouteDesk/)
 
 **A courier dispatch simulator inspired by small-town depot operations in Baramati.**
 

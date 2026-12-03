@@ -1,0 +1,10 @@
+import {cp,writeFile,mkdir,rm} from 'node:fs/promises';
+import {build} from 'esbuild';
+const {RD_SUPABASE_URL:url,RD_SUPABASE_PUBLISHABLE_KEY:key}=process.env;
+if((url||key)&&(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url??'')||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key??'')))throw Error('Provide both the HTTPS Supabase project URL and an sb_publishable_ key, or neither.');
+await rm('dist',{recursive:true,force:true});await mkdir('dist/src/vendor',{recursive:true});
+for(const file of ['index.html','style.css','mark.svg'])await cp(file,'dist/'+file);
+for(const file of ['app.js','domain.js','sample.js','cloud.js'])await cp('src/'+file,'dist/src/'+file);
+await writeFile('dist/config.js','export const cloud = '+JSON.stringify(url?{url,key}:null)+';\n');
+await build({stdin:{contents:"export { createClient } from '@supabase/supabase-js';",resolveDir:process.cwd()},outfile:'dist/src/vendor/supabase.js',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'eof'});
+console.log(url?'Built private-capable static app.':'Built sample-only static app.');

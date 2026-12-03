@@ -1,3 +1,0 @@
-# RouteDesk
-
-Courier dispatch simulator.

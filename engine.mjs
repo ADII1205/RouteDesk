@@ -4,7 +4,7 @@ export const zones=[{zone:'Market',x:60,y:40},{zone:'MIDC',x:76,y:67},{zone:'Sta
 export function sample(){
  return Array.from({length:30},(_,i)=>{
   const z=zones[i%6], round=Math.floor(i/6);
-  return {id:201+i,zone:z.zone,x:z.x+((round*7+i)%13)-6,y:z.y+((round*4+i*3)%11)-5,cod:i%3!==0,fee:55+(i%4)*10,priority:i%7===0,status:'queued',rider:null,attempts:0};
+  return {id:201+i,zone:z.zone,x:z.x+((round*7+i%6)%13)-6,y:z.y+((round*4+(i%6)*3)%11)-5,cod:i%3!==0,fee:55+(i%4)*10,priority:i%7===0,status:'queued',rider:null,attempts:0};
  });
 }
 export function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)*.12}

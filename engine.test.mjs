@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sample,dispatch,resolve,metrics,riders,routeKm} from './engine.mjs';
 test('manifest contains 30 synthetic parcels with unique IDs',()=>assert.equal(new Set(sample().map(p=>p.id)).size,30));
+test('map exposes 30 visible parcel positions',()=>assert.equal(new Set(sample().map(p=>p.x+','+p.y)).size,30));
 test('dispatch is deterministic, complete and immutable',()=>{
  const input=sample(), out=dispatch(input);
  assert.deepEqual(dispatch(input),out);

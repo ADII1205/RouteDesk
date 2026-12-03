@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RouteDesk, an interactive courier dispatch case study using synthetic parcel data.">
+<title>RouteDesk · Dispatch simulator</title>
+<link rel="stylesheet" href="style.css">
+<header class="top"><div class="frame top-inner"><div class="brand"><span class="brand-icon" aria-hidden="true">↗</span> RouteDesk</div><div class="tags"><span class="dot"></span> TRAINING SIM <span class="location">/ BARAMATI</span></div></div></header>
+<main class="frame">
+<section class="intro"><div><p class="kicker">01 / COURIER OPERATIONS</p><h1>Morning dispatch</h1><p class="sub">A depot, three riders, and thirty parcels. See what happens when a delivery goes off plan.</p></div><div class="controls"><button id="reset" class="secondary">Reset</button><button id="dispatch">Assign routes <span aria-hidden="true">↗</span></button></div></section>
+<section class="metrics" aria-label="Shift metrics" id="metrics"></section>
+<section class="workspace">
+ <section class="panel map-panel" aria-labelledby="map-title"><div class="panel-head"><div><div class="kicker">LIVE SIMULATION</div><h2 id="map-title">Dispatch map</h2></div><div class="stamp">SCHEMATIC • NOT GPS</div></div>
+ <div class="map-wrap"><svg id="map" viewBox="0 0 100 82" role="img" aria-label="Schematic depot, parcel stops and active courier routes"></svg></div><div id="legend" class="legend"></div></section>
+ <section class="panel detail" aria-labelledby="detail-title"><div class="panel-head"><div><div class="kicker">PARCEL DESK</div><h2 id="detail-title">Stop details</h2></div></div><div id="detail"></div><p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+ <details><summary>Cost assumptions</summary><div class="inputs"><label for="fuel">Fuel ₹ / estimated km</label><input id="fuel" type="number" min="0" max="999" value="7"><label for="handling">Handling ₹ / attempt</label><input id="handling" type="number" min="0" max="999" value="12"></div><p class="muted">Handling is booked per attempt. Fuel below is forecast only and is not deducted from handling margin.</p></details></section>
+</section>
+<section class="panel manifest" aria-labelledby="manifest-title"><div class="panel-head"><div><div class="kicker">SHIFT REGISTER</div><h2 id="manifest-title">Parcel manifest</h2></div><label class="filter-label" for="filter">Status <select id="filter"><option value="all">All parcels</option><option value="queued">Queued</option><option value="out">Out for delivery</option><option value="failed">Failed</option><option value="delivered">Delivered</option></select></label></div>
+<div class="scroll"><table><thead><tr><th scope="col">Parcel</th><th scope="col">Sector</th><th scope="col">Payment</th><th scope="col">Rider</th><th scope="col">Status</th><th scope="col">Fee</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>ROUTEDESK <span>Portfolio case study • Synthetic parcels and routes • No customer data</span></footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>

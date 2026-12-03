@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+test('UI wiring renders dispatch, retry, delivery and reset from app entrypoint',async()=>{
+ const fake=()=>({value:'',html:'',textContent:'',disabled:false,onclick:null,focus(){},addEventListener(){},set innerHTML(v){this.html=v},get innerHTML(){return this.html}});
+ const dom=new Map();
+ const getElementById=id=>{if(!dom.has(id))dom.set(id,fake());return dom.get(id)};
+ globalThis.document={getElementById};
+ const get=getElementById;
+ get('filter').value='all';get('fuel').value='7';get('handling').value='12';
+ try{
+  await import('./app.mjs');
+  assert.equal(get('rows').html.match(/<tr /g).length,30);
+  get('dispatch').onclick();
+  assert.equal(get('map').html.match(/<polyline /g).length,3);
+  get('fail').onclick();
+  assert.match(get('detail').html,/<b>Failed<\/b>/);
+  get('dispatch').onclick();get('deliver').onclick();
+  assert.match(get('detail').html,/<b>Delivered<\/b>/);
+  assert.match(get('metrics').html,/₹31/);
+  get('filter').value='delivered';get('filter').onchange();
+  assert.equal(get('rows').html.match(/<tr /g).length,1);
+  get('reset').onclick();
+  assert.equal(get('rows').html.match(/<tr /g).length,30);
+  assert.ok(!get('map').html.includes('<polyline '));
+ }finally{delete globalThis.document}
+});

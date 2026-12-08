@@ -19,12 +19,20 @@ A shift opens with 30 synthetic parcels. Assign them to three riders, inspect th
 
 ## Run and verify
 
+Start the static server and leave it running:
+
 ```sh
 python3 -m http.server 8000
-# Open http://localhost:8000
+```
+
+Open http://localhost:8000 in your browser. In a separate terminal, run the Node unit tests and, with Chromium installed, the browser smoke test:
+
+```sh
 node --test
 CHROMIUM=chromium node scripts/smoke.mjs
 ```
+
+To manually verify the simulator, reset the sample shift, assign routes, simulate a failed delivery and reassign the pending parcel. Check that failed attempts add handling costs and that the remaining-route forecast changes when the stop leaves or rejoins the route.
 
 The app has no dependencies, accounts, location permissions or backend. Serve the repository root on a static web host; no build command or secrets are required. The browser test uses Node 24 and a locally installed Chromium or Chrome binary.
 

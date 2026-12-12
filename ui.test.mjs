@@ -26,7 +26,13 @@ test('UI wiring renders dispatch, retry, delivery and reset from app entrypoint'
   get('filter').value='failed';get('filter').onchange();
   assert.match(get('detail').html,/No matching parcels/);
   assert.doesNotMatch(get('detail').html,/Mark delivered/);
+  get('handling').value='1200';get('handling').onchange();
+  assert.equal(get('handling').value,'999');
+  assert.match(get('metrics').html,/2,997/);
+  get('fuel').value='-1';get('fuel').onchange();
+  assert.equal(get('fuel').value,'0');
   get('reset').onclick();
+  assert.equal(get('handling').value,'12');
   assert.equal(get('rows').html.match(/<tr /g).length,30);
   assert.ok(!get('map').html.includes('<polyline '));
  }finally{delete globalThis.document}

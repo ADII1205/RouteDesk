@@ -40,7 +40,9 @@ function outcome(ok){
  const id=selected;
  manifest=resolve(manifest,id,ok);paint();
  say(ok?'RD-'+id+' delivered. Fee and handling recorded.':'RD-'+id+' failed and is off the route. Assign pending to retry it.');
- $('dispatch').disabled?$('reset').focus({preventScroll:true}):$('dispatch').focus({preventScroll:true});
+ const selectedRow=$('rows').querySelector?.('button[aria-pressed="true"]');
+ const target=$('dispatch').disabled ? (selectedRow || $('filter')) : $('dispatch');
+ target.focus();
 }
 $('rows').addEventListener('click',e=>{
  const button=e.target.closest('button[data-id]');

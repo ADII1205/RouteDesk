@@ -12,14 +12,16 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const profile=await mkdtemp(join(tmpdir(),'routedesk-'));
-const browser=spawn(process.env.CHROMIUM||'chromium',['--headless','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const browser=spawn(process.env.CHROMIUM||'chromium',['--headless','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','inherit']});
 let socket;
-const shutdown=setTimeout(()=>{console.error('Browser smoke timed out');browser.kill();process.exit(1)},20000).unref();
+const shutdown=setTimeout(()=>{console.error('Browser smoke timed out');browser.kill();process.exit(1)},60000).unref();
 let spawnError;browser.on('error',error=>{spawnError=error});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 try {
  let port;
- for(let i=0;i<80&&!port;i++){
+ for(let i=0;i<300&&!port;i++){
+  if(spawnError) throw spawnError;
+  if(browser.exitCode!==null) throw Error('Browser exited during startup with code '+browser.exitCode);
   try{port=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0]}catch{await delay(100)}
  }
  assert.ok(port,spawnError?.message||'Chromium never activated devtools; set CHROMIUM to the browser binary');
@@ -42,6 +44,9 @@ try {
  assert.equal(await run("document.querySelectorAll('#metrics strong')[3].textContent"),'₹31');
  await run("document.getElementById('filter').value='delivered';document.getElementById('filter').dispatchEvent(new Event('change'))");
  assert.equal(await run("document.querySelectorAll('#rows tr').length"),1);
+ await run("document.getElementById('filter').value='out';document.getElementById('filter').dispatchEvent(new Event('change'));document.getElementById('deliver').click()");
+ assert.equal(await run("document.activeElement.dataset.id"),'203');
+ assert.equal(await run("document.querySelector('#detail h3').textContent"),'RD-203');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  assert.equal(await run("document.documentElement.scrollWidth===window.innerWidth"),true);
  await run("document.getElementById('reset').click()");

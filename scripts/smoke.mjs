@@ -42,6 +42,9 @@ try {
  assert.equal(await run("document.querySelectorAll('#metrics strong')[3].textContent"),'₹31');
  await run("document.getElementById('filter').value='delivered';document.getElementById('filter').dispatchEvent(new Event('change'))");
  assert.equal(await run("document.querySelectorAll('#rows tr').length"),1);
+ await run("document.getElementById('filter').value='out';document.getElementById('filter').dispatchEvent(new Event('change'));document.getElementById('deliver').click()");
+ assert.equal(await run("document.activeElement.dataset.id"),'203');
+ assert.equal(await run("document.querySelector('#detail h3').textContent"),'RD-203');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  assert.equal(await run("document.documentElement.scrollWidth===window.innerWidth"),true);
  await run("document.getElementById('reset').click()");

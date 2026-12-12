@@ -64,6 +64,12 @@ $('reset').onclick=()=>{
  $('filter').value='all';$('fuel').value='7';$('handling').value='12';paint();say('Shift reset to thirty queued parcels.');
 };
 $('filter').onchange=paint;
-$('fuel').oninput=paint;
-$('handling').oninput=paint;
+for(const key of ['fuel','handling']){
+ const field=$(key);
+ field.oninput=paint;
+ field.onchange=()=>{
+  field.value=String(costs()[key]);
+  paint();
+ };
+}
 paint();

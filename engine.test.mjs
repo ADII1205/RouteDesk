@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sample,dispatch,resolve,metrics,riders,routeKm} from './engine.mjs';
+import {manifestCSV,sample,dispatch,resolve,metrics,riders,routeKm} from './engine.mjs';
 test('manifest contains 30 synthetic parcels with unique IDs',()=>assert.equal(new Set(sample().map(p=>p.id)).size,30));
 test('map exposes 30 visible parcel positions',()=>assert.equal(new Set(sample().map(p=>p.x+','+p.y)).size,30));
 test('dispatch is deterministic, complete and immutable',()=>{
@@ -29,4 +29,11 @@ test('actual handling costs count repeat attempts; revenue counts delivery once'
  assert.equal(m.margin,31);
  assert.ok(m.km>0);
  assert.equal(routeKm([]),0);
+});
+
+test('manifest CSV preserves a filtered retry and escapes zone names',()=>{
+ const [stop]=resolve(dispatch(sample()),201,false);
+ const rows=manifestCSV([{...stop,zone:'West, "A"'}]).trim().split('\r\n');
+ assert.equal(rows.length,2);
+ assert.equal(rows[1],'"RD-201","West, ""A""","Prepaid","'+stop.rider+'","failed","1","55"');
 });

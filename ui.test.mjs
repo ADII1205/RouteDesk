@@ -33,6 +33,7 @@ test('UI wiring renders dispatch, retry, delivery and reset from app entrypoint'
   assert.match(get('detail').html,/RD-203/);
   get('filter').value='failed';get('filter').onchange();
   assert.match(get('detail').html,/No matching parcels/);
+  assert.equal(get('export').disabled,true);
   assert.doesNotMatch(get('detail').html,/Mark delivered/);
   get('handling').value='1200';get('handling').onchange();
   assert.equal(get('handling').value,'999');

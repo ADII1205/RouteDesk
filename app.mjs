@@ -1,4 +1,4 @@
-import {hub,riders,zones,sample,dispatch,resolve,routeKm,metrics} from './engine.mjs';
+import {manifestCSV,hub,riders,zones,sample,dispatch,resolve,routeKm,metrics} from './engine.mjs';
 const $=id=>document.getElementById(id);
 $('rider').innerHTML='<option value="all">All riders</option>'+riders.map(name=>'<option>'+name+'</option>').join('');
 $('rider').value='all';
@@ -13,6 +13,15 @@ function paint(){
  const filter=$('filter').value;
  const rider=$('rider').value;
  const visible=manifest.filter(x=>(filter==='all'||x.status===filter) && (rider==='all'||x.rider===rider));
+ $('export').disabled=!visible.length;
+ $('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([manifestCSV(visible)],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='routedesk-manifest.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
  if(visible.length && !visible.some(x=>x.id===selected)) selected=visible[0].id;
  const m=metrics(manifest,costs()), p=manifest.find(x=>x.id===selected);
  const queue=manifest.filter(x=>x.status==='queued'||x.status==='failed').length;

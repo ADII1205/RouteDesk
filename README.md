@@ -15,7 +15,7 @@ A shift opens with 30 synthetic parcels. Assign them to three riders, inspect th
 1. Choose **Assign routes**. The app builds a route for each rider.
 2. Open a parcel from the manifest and choose **Simulate failure**. The stop leaves the active route and creates a handling cost.
 3. Choose **Assign pending**, then **Mark delivered**. Compare recorded fees, handling margin and future fuel.
-4. Filter the manifest by rider and status (the map and metrics still cover the entire shift) or edit fuel and handling assumptions. Reset to replay the scenario.
+4. Filter the manifest by rider and status (the map and metrics still cover the entire shift) or edit fuel and handling assumptions. Use **Export visible CSV** to download the filtered manifest with rider, status, attempts and fee in INR. Reset to replay the scenario.
 
 ## Run and verify
 

@@ -38,3 +38,12 @@ export function metrics(parcels,{fuel=7,handling=12}={}){
  const costs=attempts*handling;
  return {active,km,revenue,costs,margin:revenue-costs,forecastFuel:km*fuel,delivered:delivered.length,attempts};
 }
+
+export function manifestCSV(parcels){
+ const rows=[['parcel','zone','payment','rider','status','attempts','fee_inr']];
+ for(const p of parcels){
+  rows.push(['RD-'+p.id,p.zone,p.cod?'COD':'Prepaid',p.rider??'',p.status,p.attempts,p.fee]);
+ }
+ const quote=value=>'"'+String(value).replaceAll('"','""')+'"';
+ return rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+}

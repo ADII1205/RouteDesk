@@ -12,6 +12,14 @@ test('UI wiring renders dispatch, retry, delivery and reset from app entrypoint'
   assert.equal(get('rows').html.match(/<tr /g).length,30);
   get('dispatch').onclick();
   assert.equal(get('map').html.match(/<polyline /g).length,3);
+  const totals=get('metrics').html;
+  get('rider').value='Asha';get('rider').onchange();
+  assert.match(get('rows').html,/>Asha</);
+  assert.doesNotMatch(get('rows').html,/>Kabir<|>Neel</);
+  assert.equal(get('metrics').html,totals);
+  get('reset').onclick();
+  assert.equal(get('rider').value,'all');
+  get('dispatch').onclick();
   get('fail').onclick();
   assert.match(get('detail').html,/<b>Failed<\/b>/);
   get('dispatch').onclick();get('deliver').onclick();

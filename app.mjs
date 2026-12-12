@@ -1,5 +1,7 @@
 import {hub,riders,zones,sample,dispatch,resolve,routeKm,metrics} from './engine.mjs';
 const $=id=>document.getElementById(id);
+$('rider').innerHTML='<option value="all">All riders</option>'+riders.map(name=>'<option>'+name+'</option>').join('');
+$('rider').value='all';
 const status={queued:'Queued',out:'Out for delivery',failed:'Failed',delivered:'Delivered'};
 const colors={Asha:'#9ff4c2',Kabir:'#80bfff',Neel:'#ffb982'};
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
@@ -9,7 +11,8 @@ function point(p){return p.x+','+p.y}
 function costs(){return {fuel:Math.max(0,Math.min(999,Number($('fuel').value)||0)),handling:Math.max(0,Math.min(999,Number($('handling').value)||0))}}
 function paint(){
  const filter=$('filter').value;
- const visible=manifest.filter(x=>filter==='all'||x.status===filter);
+ const rider=$('rider').value;
+ const visible=manifest.filter(x=>(filter==='all'||x.status===filter) && (rider==='all'||x.rider===rider));
  if(visible.length && !visible.some(x=>x.id===selected)) selected=visible[0].id;
  const m=metrics(manifest,costs()), p=manifest.find(x=>x.id===selected);
  const queue=manifest.filter(x=>x.status==='queued'||x.status==='failed').length;
@@ -28,7 +31,7 @@ function paint(){
  $('map').innerHTML=terrain+labels+paths+stops+'<rect x="43.6" y="46.6" width="2.8" height="2.8" rx=".4" fill="#f3faee"/><text x="47.7" y="49" fill="#e1f2e7" font-size="2.2" font-family="system-ui">DEPOT</text>';
  $('legend').innerHTML=riders.map(r=>'<span><i style="--swatch:'+colors[r]+'"></i>'+r+' · '+m.active[r].length+' stops / '+routeKm(m.active[r]).toFixed(1)+' km</span>').join('');
  if(!visible.length){
-  $('detail').innerHTML='<p>No matching parcels. Change the status filter to select a parcel.</p>';
+  $('detail').innerHTML='<p>No matching parcels. Change the rider or status filter to select a parcel.</p>';
  }else{
  $('detail').innerHTML='<div class="kicker">'+p.zone+(p.priority?' · PRIORITY':'')+'</div><h3>RD-'+p.id+'</h3><div class="facts">'+[['Status',status[p.status]],['Rider',p.rider||'Unassigned'],['Fee',money(p.fee)],['Attempts',p.attempts]].map(([k,v])=>'<div><small class="muted">'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div class="actions"><button id="deliver" '+(p.status!=='out'?'disabled':'')+'>Mark delivered</button><button id="fail" class="failure" '+(p.status!=='out'?'disabled':'')+'>Simulate failure</button></div>';
  $('deliver').onclick=()=>outcome(true);
@@ -63,8 +66,9 @@ $('dispatch').onclick=()=>{
 };
 $('reset').onclick=()=>{
  manifest=sample();selected=201;
- $('filter').value='all';$('fuel').value='7';$('handling').value='12';paint();say('Shift reset to thirty queued parcels.');
+ $('rider').value='all';$('filter').value='all';$('fuel').value='7';$('handling').value='12';paint();say('Shift reset to thirty queued parcels.');
 };
+$('rider').onchange=paint;
 $('filter').onchange=paint;
 for(const key of ['fuel','handling']){
  const field=$(key);

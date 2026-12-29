@@ -32,6 +32,13 @@ node --test
 CHROMIUM=chromium node scripts/smoke.mjs
 ```
 
+On Windows PowerShell, set `CHROMIUM` to the full path of your installed Chrome or Chromium executable before running the browser smoke test:
+
+```powershell
+$env:CHROMIUM = "C:\\path\\to\\chrome.exe"
+node scripts/smoke.mjs
+```
+
 To manually verify the simulator, reset the sample shift, assign routes, simulate a failed delivery and reassign the pending parcel. Check that failed attempts add handling costs and that the remaining-route forecast changes when the stop leaves or rejoins the route.
 
 The app has no dependencies, accounts, location permissions or backend. Serve the repository root on a static web host; no build command or secrets are required. The browser test uses Node 24 and a locally installed Chromium or Chrome binary.
